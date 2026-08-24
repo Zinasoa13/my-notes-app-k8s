@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-notes-app-deployment
+  labels:
+    app: my-notes-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: my-notes-app
+  template:
+    metadata:
+      labels:
+        app: my-notes-app
+    spec:
+      containers:
+        - name: my-notes-app
+          image: zinasoa/my-notes-app:v1.0.0
+          ports:
+            - containerPort: 80
